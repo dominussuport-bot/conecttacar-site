@@ -1,102 +1,671 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Conectta Car | Sistema de gestão para lava-jato e centro de estética automotiva</title>
-<meta name="description" content="Agenda online, clientes e veículos, financeiro, orçamentos e estoque num só sistema. Seu cliente agenda pelo celular, sem baixar app. Peça uma demonstração.">
-<link rel="canonical" href="https://www.appconectta.com.br/">
-<meta name="theme-color" content="#061231">
-<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Conectta Car | Sistema de gestão para lava-jato e estética automotiva"><meta property="og:description" content="Agenda online, clientes e veículos, financeiro, orçamentos e estoque num só sistema. Seu cliente agenda pelo celular, sem baixar app. Peça uma demonstração.">
-<meta property="og:url" content="https://www.appconectta.com.br/"><meta property="og:image" content="https://www.appconectta.com.br/img/icon-512.png">
-<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preload" href="fonts/montserrat.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Conectta – Soluções em TI","url":"https://www.appconectta.com.br","logo":"https://www.appconectta.com.br/img/icon-512.png","contactPoint":{"@type":"ContactPoint","telephone":"+55-33-99939-4073","contactType":"sales","availableLanguage":"Portuguese"}},{"@type":"SoftwareApplication","name":"Conectta Car","applicationCategory":"BusinessApplication","operatingSystem":"Web, iOS, Android","description":"Sistema online de gestão para lava-jato e estética automotiva."}]}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conectta · Soluções em TI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f8ff;
+  --bg-soft:#eef3fe;
+  --panel:#ffffff;
+  --line:#e2eafb;
+  --line-strong:#cdddf7;
+  --cyan:#06b6d4;
+  --cyan-soft:#e6fbff;
+  --blue:#2563eb;
+  --blue-deep:#1d4ed8;
+  --ink:#0c1a33;
+  --ink-2:#2a3b57;
+  --muted:#5d7094;
+  --shadow:0 18px 50px -24px rgba(23,59,130,.4);
+  --shadow-sm:0 10px 30px -18px rgba(23,59,130,.35);
+  --radius:18px;
+  --mono:'JetBrains Mono',ui-monospace,'SF Mono','Cascadia Code',Menlo,Consolas,monospace;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --display:'Space Grotesk','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+h1,h2,h3,.logo{font-family:var(--display);font-feature-settings:"ss01"}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(37,99,235,.18);color:var(--blue-deep)}
+
+/* ---------- Background layers ---------- */
+#net{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.8}
+.bg-grid{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(37,99,235,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.06) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 20%,transparent 75%);
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 20%,transparent 75%);
+}
+.bg-glow{position:fixed;z-index:0;pointer-events:none;border-radius:50%;filter:blur(90px)}
+.bg-glow.a{top:-220px;left:-140px;width:560px;height:560px;background:radial-gradient(circle,rgba(37,99,235,.18),transparent 70%)}
+.bg-glow.b{top:180px;right:-180px;width:520px;height:520px;background:radial-gradient(circle,rgba(6,182,212,.16),transparent 70%)}
+.wrap{position:relative;z-index:2}
+
+/* ---------- Nav ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.35s}
+.nav{max-width:1200px;margin:0 auto;padding:18px 26px;display:flex;align-items:center;justify-content:space-between}
+header.scrolled{backdrop-filter:blur(14px);background:rgba(245,248,255,.82);border-bottom:1px solid var(--line);box-shadow:0 4px 30px -20px rgba(23,59,130,.5)}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.25rem;letter-spacing:-.02em;color:var(--ink)}
+.logo img{height:54px;width:auto;display:block}
+.foot .logo img{height:60px}
+.logo .mark{width:34px;height:34px;flex:none}
+.logo .tt{background:linear-gradient(90deg,var(--cyan),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{display:block;font-size:.56rem;letter-spacing:.42em;color:var(--muted);font-weight:600;margin-top:-4px}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a{font-size:.9rem;color:var(--ink-2);font-weight:500;transition:.2s;position:relative}
+.nav-links a:hover{color:var(--blue)}
+.nav-links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:.25s}
+.nav-links a:not(.btn):hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.9rem;cursor:pointer;border:0;transition:.25s;white-space:nowrap}
+.btn-primary{background:linear-gradient(135deg,var(--cyan),var(--blue));color:#fff;box-shadow:0 10px 26px -8px rgba(37,99,235,.6)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 34px -8px rgba(37,99,235,.7)}
+.btn-ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line-strong);box-shadow:var(--shadow-sm)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+.menu-toggle{display:none;background:var(--panel);border:1px solid var(--line-strong);border-radius:10px;padding:8px 10px;cursor:pointer}
+.menu-toggle span{display:block;width:20px;height:2px;background:var(--ink);margin:4px 0;transition:.3s}
+
+/* ---------- Hero ---------- */
+.hero{min-height:100vh;display:flex;align-items:center;padding:140px 26px 90px;position:relative}
+.hero-inner{max-width:1200px;margin:0 auto;width:100%}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:999px;border:1px solid var(--line-strong);background:var(--panel);font-size:.78rem;font-family:var(--mono);color:var(--blue);margin-bottom:28px;animation:fade .8s both;box-shadow:var(--shadow-sm)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{font-size:clamp(2.6rem,6.2vw,5rem);line-height:1.02;font-weight:800;letter-spacing:-.03em;margin-bottom:26px;animation:fade .8s .08s both;color:var(--ink)}
+.hero h1 .grad{background:linear-gradient(110deg,var(--cyan),var(--blue) 60%,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--ink-2);max-width:620px;margin-bottom:38px;animation:fade .8s .16s both}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap;animation:fade .8s .24s both}
+.hero-stats{display:flex;gap:44px;margin-top:70px;flex-wrap:wrap;animation:fade .8s .32s both}
+.stat b{font-size:2.1rem;font-weight:800;display:block;background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:.82rem;color:var(--muted);font-family:var(--mono)}
+@keyframes fade{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* ---------- Section frame ---------- */
+section{padding:100px 26px;position:relative}
+.container{max-width:1200px;margin:0 auto}
+.eyebrow{font-family:var(--mono);font-size:.8rem;color:var(--cyan);letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px}
+.section-head{max-width:640px;margin-bottom:60px}
+.section-head h2{font-size:clamp(2rem,4vw,2.9rem);font-weight:800;letter-spacing:-.02em;line-height:1.08;margin-bottom:18px;color:var(--ink)}
+.section-head p{color:var(--ink-2);font-size:1.05rem}
+
+/* ---------- Services ---------- */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:.3s;position:relative;overflow:hidden;box-shadow:var(--shadow-sm)}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(37,99,235,.07),transparent 60%);opacity:0;transition:.3s}
+.card:hover{border-color:var(--line-strong);transform:translateY(-5px);box-shadow:var(--shadow)}
+.card:hover::before{opacity:1}
+.card .ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:22px;background:linear-gradient(135deg,var(--cyan-soft),#eef3fe);border:1px solid var(--line-strong);color:var(--blue)}
+.card h3{font-size:1.2rem;font-weight:700;margin-bottom:10px;color:var(--ink)}
+.card p{color:var(--ink-2);font-size:.95rem}
+.card .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.tag{font-family:var(--mono);font-size:.7rem;padding:4px 10px;border-radius:7px;background:var(--bg-soft);border:1px solid var(--line);color:var(--blue)}
+
+/* ---------- About / split ---------- */
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+.about-visual{position:relative;aspect-ratio:1;border-radius:24px;overflow:hidden;border:1px solid var(--line-strong);background:linear-gradient(145deg,#fff,var(--bg-soft));display:grid;place-items:center;box-shadow:var(--shadow)}
+.about-visual .ring{position:absolute;border:1px solid var(--line-strong);border-radius:50%}
+.r1{width:72%;height:72%}
+.r2{width:50%;height:50%;border-color:rgba(6,182,212,.4)}
+.r3{width:28%;height:28%}
+.spin{animation:spin 24s linear infinite}
+.spin-rev{animation:spin 18s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.about-visual .core{width:84px;height:84px;border-radius:20px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;box-shadow:0 0 50px -6px rgba(37,99,235,.6);z-index:2}
+.about-visual .node{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.feature-list{list-style:none;margin-top:28px;display:grid;gap:16px}
+.feature-list li{display:flex;gap:14px;align-items:flex-start}
+.feature-list .check{width:26px;height:26px;border-radius:8px;flex:none;display:grid;place-items:center;background:var(--cyan-soft);border:1px solid var(--line-strong);color:var(--blue);font-size:.8rem;margin-top:2px}
+.feature-list b{display:block;font-weight:600;color:var(--ink)}
+.feature-list span{color:var(--muted);font-size:.9rem}
+
+/* ---------- Marquee brands ---------- */
+.brands{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 0;overflow:hidden;position:relative;background:var(--panel)}
+.brands::before,.brands::after{content:"";position:absolute;top:0;bottom:0;width:120px;z-index:2}
+.brands::before{left:0;background:linear-gradient(90deg,var(--panel),transparent)}
+.brands::after{right:0;background:linear-gradient(270deg,var(--panel),transparent)}
+.marquee{display:flex;align-items:center;gap:64px;width:max-content;animation:scroll 32s linear infinite}
+.marquee img{height:34px;width:auto;object-fit:contain;filter:grayscale(1);opacity:.55;transition:.35s}
+.marquee img:hover{filter:none;opacity:1}
+.brands:hover .marquee{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- Projects ---------- */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px;align-items:start}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow-sm);transition:.35s cubic-bezier(.2,.7,.2,1)}
+.pcard:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.pcard .head{display:block;font-size:0;position:relative}
+.pcard .phead{width:100%;aspect-ratio:43/20;object-fit:cover;object-position:top center;display:block}
+.pcard .tilebg{width:100%;aspect-ratio:43/20;display:block}
+.pcard .badge{position:absolute;top:16px;left:16px;z-index:2;display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--blue-deep);font-family:var(--display);font-weight:700;font-size:.92rem;padding:9px 16px;border-radius:14px;box-shadow:0 10px 22px -10px rgba(23,59,130,.6)}
+.pcard .badge svg{width:20px;height:20px;color:var(--blue)}
+.pcard .pbody{padding:28px}
+.pcard .pbody h3{font-size:1.5rem;font-weight:700;margin-bottom:12px;letter-spacing:-.01em;color:var(--ink)}
+.pcard .pbody p{color:var(--ink-2);font-size:1rem;line-height:1.55}
+.ptags{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.ptag{display:inline-flex;align-items:center;gap:9px;background:var(--bg-soft);color:var(--blue);font-weight:600;padding:11px 18px;border-radius:16px;font-size:.92rem}
+.ptag svg{width:19px;height:19px;stroke-width:1.9}
+.proj{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel);transition:.3s;box-shadow:var(--shadow-sm)}
+.proj:hover{transform:translateY(-5px);border-color:var(--line-strong);box-shadow:var(--shadow)}
+.proj .thumb{height:160px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--blue),#60a5fa)}
+.proj .thumb.t2{background:linear-gradient(135deg,var(--cyan),#2563eb)}
+.proj .thumb.t3{background:linear-gradient(135deg,#6366f1,#22d3ee)}
+.proj .thumb .mini-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.18) 1px,transparent 1px);background-size:26px 26px}
+.proj .thumb .badge{position:absolute;top:14px;left:14px;font-family:var(--mono);font-size:.7rem;padding:5px 11px;border-radius:7px;background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.6);color:var(--blue-deep);backdrop-filter:blur(6px)}
+.proj .body{padding:24px}
+.proj h3{font-size:1.15rem;margin-bottom:8px;color:var(--ink)}
+.proj p{color:var(--ink-2);font-size:.9rem}
+.proj .meta{display:flex;gap:16px;margin-top:16px;font-family:var(--mono);font-size:.72rem;color:var(--blue)}
+
+/* ---------- Sistemas ---------- */
+.sys-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:24px}
+.syscard{display:block;background:var(--panel);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow-sm);transition:.35s cubic-bezier(.2,.7,.2,1);color:inherit}
+.syscard:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.syscard:hover .sys-link{gap:13px}
+.sys-head{position:relative;aspect-ratio:16/8;display:grid;place-items:center;background:#fff;border-bottom:1px solid var(--line);padding:30px 34px;overflow:hidden}
+.sys-head img.logo{max-width:82%;max-height:82%;object-fit:contain;display:block}
+.sys-head .logo-plate{background:linear-gradient(135deg,#0a1a4a,#14266e);border-radius:14px;padding:16px 26px;display:flex;align-items:center;justify-content:center;max-width:88%;box-shadow:0 12px 26px -16px rgba(10,26,74,.7)}
+.sys-head .logo-plate img.logo{max-height:58px;max-width:100%}
+.sys-head .chip{position:absolute;top:14px;right:14px;z-index:2;font-family:var(--mono);font-size:.68rem;padding:5px 11px;border-radius:8px;background:var(--bg-soft);color:var(--blue);border:1px solid var(--line);display:flex;align-items:center;gap:6px}
+.sys-head .chip .dot{width:6px;height:6px;border-radius:50%;background:#16a34a;box-shadow:0 0 8px #16a34a}
+.sys-body{padding:26px}
+.sys-body h3{font-size:1.35rem;font-weight:700;margin-bottom:10px;color:var(--ink)}
+.sys-body p{color:var(--ink-2);font-size:.96rem;line-height:1.55}
+.sys-link{display:inline-flex;align-items:center;gap:8px;margin-top:20px;color:var(--blue);font-weight:600;font-size:.95rem;transition:.25s}
+
+/* ---------- Process ---------- */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:var(--radius);padding:28px;background:var(--panel);position:relative;box-shadow:var(--shadow-sm)}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--mono);font-size:2.4rem;font-weight:800;background:linear-gradient(135deg,var(--cyan),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;display:block;margin-bottom:14px;opacity:.9}
+.step h3{font-size:1.1rem;margin-bottom:8px;color:var(--ink)}
+.step p{color:var(--ink-2);font-size:.9rem}
+
+/* ---------- CTA ---------- */
+.cta-box{border:1px solid var(--line-strong);border-radius:28px;padding:64px 40px;text-align:center;background:linear-gradient(145deg,#fff,var(--bg-soft));position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.cta-box::before{content:"";position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(6,182,212,.14),transparent 65%);pointer-events:none}
+.cta-box h2{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:800;letter-spacing:-.02em;margin-bottom:16px;position:relative;color:var(--ink)}
+.cta-box p{color:var(--ink-2);max-width:520px;margin:0 auto 34px;position:relative}
+.cta-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);padding:60px 26px 36px;background:var(--panel)}
+.foot{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.foot .about-col{max-width:320px}
+.foot p{color:var(--muted);font-size:.9rem;margin-top:14px}
+.foot-links{display:flex;gap:70px;flex-wrap:wrap}
+.foot-col h4{font-size:.78rem;font-family:var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.foot-col a{display:block;color:var(--ink-2);font-size:.92rem;margin-bottom:10px;transition:.2s}
+.foot-col a:hover{color:var(--blue)}
+.foot-bottom{max-width:1200px;margin:48px auto 0;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:.82rem;font-family:var(--mono)}
+
+.reveal{opacity:0;transform:translateY(30px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:860px){
+  .nav-links{position:fixed;top:72px;right:16px;left:16px;flex-direction:column;align-items:flex-start;gap:4px;padding:16px;background:rgba(255,255,255,.98);border:1px solid var(--line-strong);border-radius:16px;backdrop-filter:blur(16px);display:none;box-shadow:var(--shadow)}
+  .nav-links.open{display:flex}
+  .nav-links a{width:100%;padding:10px 6px}
+  .menu-toggle{display:block}
+  .about{grid-template-columns:1fr;gap:40px}
+  .hero-stats{gap:28px}
+  section{padding:72px 20px}
+}
+</style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol></svg>
-<header class="top" id="top"><div class="wrap">
-<a class="brand" href="index.html" aria-label="Conectta Car, página inicial"><img src="img/logo.png" alt="Conectta Car" width="180" height="60"></a>
-<button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-<nav class="main" id="menu" aria-label="Principal">
-<a href="#recursos">Recursos</a><a href="#app-cliente">App do cliente</a><a href="#como-funciona">Como funciona</a><a href="#duvidas">Dúvidas</a>
-<a class="btn btn-wa head-cta" href="https://wa.me/5533999394073?text=Ol%C3%A1!%20Quero%20conhecer%20o%20Conectta%20Car%20para%20o%20meu%20lava-jato." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Falar no WhatsApp</a></nav>
-</div></header>
-<main>
-<section class="hero"><div class="aurora" aria-hidden="true"><i></i><i></i></div>
-<svg class="road" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#1e6bff" stop-opacity="0"/><stop offset=".5" stop-color="#22c3f5"/><stop offset="1" stop-color="#1e6bff" stop-opacity="0"/></linearGradient></defs><path d="M0 190 C 360 120, 760 215, 1440 70" fill="none" stroke="url(#lg)" stroke-width="2"/><path d="M0 214 C 420 150, 800 230, 1440 110" fill="none" stroke="url(#lg)" stroke-width="1" opacity=".55"/></svg>
+<canvas id="net"></canvas>
+<div class="bg-grid"></div>
+<div class="bg-glow a"></div>
+<div class="bg-glow b"></div>
+
 <div class="wrap">
-<div class="hero-copy">
-<h1>Gestão completa para <em>lava-jato e centro de estética automotiva</em></h1>
-<p class="lead">Agenda online, clientes e veículos, cobrança com PIX, orçamentos, estoque e equipe num só sistema. Seu cliente agenda pelo celular e você acompanha o faturamento em tempo real.</p>
-<div class="cta-row"><a class="btn btn-wa" href="https://wa.me/5533999394073?text=Ol%C3%A1!%20Quero%20conhecer%20o%20Conectta%20Car%20para%20o%20meu%20lava-jato." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pedir demonstração</a><a class="btn btn-line" href="#recursos">Conhecer o sistema</a></div>
-<ul class="proof"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Funciona no celular e no computador</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Sem instalar programa nem loja de apps</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Link próprio para a sua loja</li></ul>
+<header id="hdr">
+  <nav class="nav">
+    <a href="#top" class="logo">
+      <img src="assets/conectta-logo.png" alt="Conectta · Soluções em TI">
+    </a>
+    <div class="nav-links" id="navlinks">
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#sistemas">Sistemas</a>
+      <a href="#processo">Processo</a>
+      <a href="#contato" class="btn btn-primary">Fale conosco</a>
+    </div>
+    <button class="menu-toggle" id="mt" aria-label="menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="pill"><span class="dot"></span>Consultoria em Redes &amp; Infraestrutura de TI</div>
+    <h1>Infraestrutura de rede<br>que <span class="grad">conecta o seu negócio</span></h1>
+    <p class="lead">Consultoria especializada em redes de alta performance — do diagnóstico ao projeto, à escolha dos equipamentos certos, à instalação e configuração. Entrego a solução ideal para a sua casa ou empresa.</p>
+    <div class="hero-cta">
+      <a href="#contato" class="btn btn-primary">Solicitar orçamento →</a>
+      <a href="#servicos" class="btn btn-ghost">Ver serviços</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>9+</b><span>anos em tecnologia</span></div>
+      <div class="stat"><b>100%</b><span>projeto sob medida</span></div>
+      <div class="stat"><b>PF + PJ</b><span>residencial &amp; empresarial</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<div class="brands">
+  <div class="marquee">
+    <img src="assets/marca-mikrotik.jpg" alt="MikroTik">
+    <img src="assets/marca-ubiquiti.jpg" alt="Ubiquiti">
+    <img src="assets/marca-intelbras.jpg" alt="Intelbras">
+    <img src="assets/marca-asus.jpg" alt="ASUS">
+    <img src="assets/marca-tplink.jpg" alt="TP-Link">
+    <img src="assets/marca-huawei.png" alt="Huawei" style="height:23px">
+    <img src="assets/marca-intel.jpg" alt="Intel">
+    <img src="assets/marca-dell.png" alt="Dell" style="height:24px">
+    <img src="assets/marca-mikrotik.jpg" alt="MikroTik">
+    <img src="assets/marca-ubiquiti.jpg" alt="Ubiquiti">
+    <img src="assets/marca-intelbras.jpg" alt="Intelbras">
+    <img src="assets/marca-asus.jpg" alt="ASUS">
+    <img src="assets/marca-tplink.jpg" alt="TP-Link">
+    <img src="assets/marca-huawei.png" alt="Huawei" style="height:23px">
+    <img src="assets/marca-intel.jpg" alt="Intel">
+    <img src="assets/marca-dell.png" alt="Dell" style="height:24px">
+  </div>
 </div>
-<div class="stage" aria-hidden="true">
-<div class="glow"></div>
-<div class="browser"><div class="bar-top"><i></i><i></i><i></i><span>appconectta.com.br</span></div><img src="img/desktop-financeiro.webp" alt="" width="1360" height="800"></div>
-<div class="phone ph"><img src="img/painel.webp" alt="" width="540" height="1169"></div>
-<div class="glass kpi"><small>Faturamento do mês</small><b>R$ <span data-count="17270">17.270</span></b><em>▲ 29,8% vs. mês anterior</em>
-<svg viewBox="0 0 120 34"><defs><linearGradient id="sp" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#22c3f5" stop-opacity=".5"/><stop offset="1" stop-color="#22c3f5" stop-opacity="0"/></linearGradient></defs><path d="M0 30 L20 26 L40 22 L60 19 L80 12 L100 3 L120 8 L120 34 L0 34Z" fill="url(#sp)"/><path d="M0 30 L20 26 L40 22 L60 19 L80 12 L100 3 L120 8" fill="none" stroke="#22c3f5" stroke-width="2" stroke-linejoin="round"/></svg></div>
-<div class="glass notif"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 00-6 6v3.5L4.5 16h15L18 12.5V9a6 6 0 00-6-6zM10 19a2 2 0 004 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Seu carro está pronto</b><small>Pode retirar no Auto Spa Premium</small></div></div>
-<div class="glass pix"><span class="dot"></span><b>Pagamento recebido via PIX</b></div>
-</div></div></section>
 
-<div class="strip"><div class="wrap"><ul><li>Agenda online</li><li>Clientes e veículos</li><li>Cobrança com PIX</li><li>Orçamentos e estoque</li><li>Equipe com permissões</li><li>Link próprio da sua loja</li></ul></div></div>
+<!-- SERVICES -->
+<section id="servicos">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Serviços</div>
+      <h2>Soluções completas em redes e tecnologia</h2>
+      <p>Da vistoria técnica à instalação e configuração, cuido de cada etapa do seu projeto — indicando os melhores equipamentos e as melhores práticas.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="card reveal">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5a9 9 0 0114 0M8 16a5 5 0 018 0"/><circle cx="12" cy="19" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+        <h3>Redes Wi-Fi &amp; Mesh</h3>
+        <p>Especialista em Wi-Fi: projeto redes de alta performance com site survey, dimensionamento de access points e análise de canais. Cobertura total sem pontos mortos e roaming contínuo — do residencial ao corporativo de alta densidade.</p>
+        <div class="tags"><span class="tag">Wi-Fi 6</span><span class="tag">Mesh</span><span class="tag">Site survey</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18V6M4 6l5 4 4-5 4 7 3-3"/><circle cx="4" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="20" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></div>
+        <h3>Consultoria &amp; Projetos de Rede</h3>
+        <p>Consultoria e projeto de redes de ponta a ponta: vistoria técnica, levantamento de requisitos, dimensionamento e definição da topologia. Entrego o projeto com lista de materiais e os equipamentos certos para cada ambiente.</p>
+        <div class="tags"><span class="tag">Vistoria</span><span class="tag">Projeto</span><span class="tag">Dimensionamento</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 11h2M12 11h5M7 14h10"/></svg></div>
+        <h3>Roteadores &amp; MikroTik</h3>
+        <p>Configuração avançada de roteadores MikroTik e similares: segmentação por VLANs, regras de firewall, QoS, controle de banda e roteamento. Redes estáveis, seguras e preparadas para alta demanda.</p>
+        <div class="tags"><span class="tag">MikroTik</span><span class="tag">VLANs</span><span class="tag">QoS</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10l9-6 9 6v9a1 1 0 01-1 1h-4v-6H8v6H4a1 1 0 01-1-1z"/></svg></div>
+        <h3>Automação Residencial</h3>
+        <p>Automação residencial sob medida: integração de iluminação, climatização e controle por app ou voz, com cenários personalizados e orientação técnica na escolha dos equipamentos. Automatizo o ar-condicionado para controle inteligente e mais conforto no dia a dia.</p>
+        <div class="tags"><span class="tag">Smart Home</span><span class="tag">IoT</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg></div>
+        <h3>Segurança Eletrônica</h3>
+        <p>Consultoria e projeto de segurança eletrônica sob medida: avalio a necessidade de cada cliente, indico a solução ideal e configuro o monitoramento remoto para você acompanhar o ambiente de onde estiver.</p>
+        <div class="tags"><span class="tag">Monitoramento remoto</span><span class="tag">Sob medida</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></div>
+        <h3>Desenvolvimento de Software</h3>
+        <p>Desenvolvimento de sistemas e aplicações sob medida: automatizo processos, integro ferramentas e entrego soluções que otimizam a operação e acompanham o crescimento do seu negócio.</p>
+        <div class="tags"><span class="tag">Sistemas</span><span class="tag">Integrações</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h4l2-7 4 14 2-7h6"/></svg></div>
+        <h3>Acompanhamento Técnico</h3>
+        <p>Monitoramento e suporte técnico contínuo da infraestrutura: acompanho desempenho, estabilidade e segurança da rede, garantindo a base necessária para automações e novas tecnologias operarem de forma confiável.</p>
+        <div class="tags"><span class="tag">Monitoramento</span><span class="tag">Suporte</span><span class="tag">Infraestrutura</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M7 9l2 2 3-3"/></svg></div>
+        <h3>Infraestrutura de TI</h3>
+        <p>Estruturação completa do ambiente de TI para empresas, home office e residências: consultoria e dimensionamento de estações de trabalho e equipamentos modernos, com a base ideal para produtividade e desempenho.</p>
+        <div class="tags"><span class="tag">Estações de trabalho</span><span class="tag">Equipamentos modernos</span><span class="tag">Home office</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<section id="recursos"><div class="wrap">
-<div class="sec-head"><span class="tag">Recursos</span><h2>Tudo o que o seu negócio precisa no dia a dia</h2><p class="lead">Menos caderno, planilha e mensagem solta. Cada tela foi pensada para quem trabalha com carro, não para quem trabalha com computador.</p></div>
-<div class="feat"><div class="txt"><span class="tag">Agenda</span><h3 style="font-size:clamp(26px,3vw,34px)">Agenda sem confusão</h3><p>Defina dias, horários e quantos carros atende ao mesmo tempo. O cliente só enxerga o que está livre, então acabam os conflitos.</p><ul><li>Capacidade por horário e bloqueio de datas</li><li>Confirmar, iniciar, concluir, cancelar ou reagendar</li><li>Status de cada carro na hora</li><li>Opção &ldquo;Busque meu carro&rdquo;, se você oferece</li></ul></div>
-<div class="shot"><div class="phone"><img src="img/agenda.webp" alt="Tela de agenda do Conectta Car com horários e atendimentos" width="540" height="1169" loading="lazy"></div></div></div>
-<div class="feat"><div class="txt"><span class="tag">Financeiro</span><h3 style="font-size:clamp(26px,3vw,34px)">Saiba quanto você fatura</h3><p>Acompanhe faturamento, valores recebidos e pendentes por semana, mês e ano, com gráfico de evolução.</p><ul><li>Painel com os números do mês</li><li>Cobrança por atendimento ou mensal, para clientes empresariais</li><li>PIX com QR Code e baixa de pagamento</li><li>Recibo em PDF e relatórios para imprimir ou enviar</li></ul></div>
-<div class="shot"><div class="phone"><img src="img/financeiro.webp" alt="Tela de financeiro com gráfico de faturamento por mês" width="540" height="1169" loading="lazy"></div></div></div>
-<div class="feat"><div class="txt"><span class="tag">Clientes e veículos</span><h3 style="font-size:clamp(26px,3vw,34px)">Histórico completo de cada placa</h3><p>Cadastro de clientes, CPF ou CNPJ, com todos os veículos e serviços já feitos. Preços por porte do veículo, de Hatch a Picape e Moto.</p><ul><li>Até 4 veículos por CPF e 20 por CNPJ</li><li>Serviços e valores diferentes por porte</li><li>Histórico de atendimentos e pagamentos</li><li>Funcionários com login e permissões próprias</li></ul></div>
-<div class="shot"><div class="phone"><img src="img/clientes.webp" alt="Tela de cliente com histórico de atendimentos" width="540" height="1169" loading="lazy"></div></div></div>
-<div class="feat"><div class="txt"><span class="tag">Orçamentos</span><h3 style="font-size:clamp(26px,3vw,34px)">Orçamento pronto em segundos</h3><p>Monte o orçamento, acompanhe se foi enviado ou aprovado e mande para o cliente pelo WhatsApp.</p><ul><li>Status: rascunho, enviado e aprovado</li><li>Envio por WhatsApp e PDF</li><li>Valores já puxados dos seus serviços</li></ul></div>
-<div class="shot"><div class="phone"><img src="img/orcamentos.webp" alt="Tela de orçamentos com status" width="540" height="1169" loading="lazy"></div></div></div>
-<div class="feat"><div class="txt"><span class="tag">Estoque</span><h3 style="font-size:clamp(26px,3vw,34px)">Estoque e gastos sob controle</h3><p>Cadastre produtos, registre entradas e saídas e veja onde o dinheiro foi parar. Receba o alerta de produto abaixo do mínimo.</p><ul><li>Gasto mensal por produto</li><li>Entradas e saídas com histórico</li><li>Alerta de estoque baixo</li></ul></div>
-<div class="shot"><div class="phone"><img src="img/estoque.webp" alt="Tela de estoque com gráfico de gastos por mês" width="540" height="1169" loading="lazy"></div></div></div>
-</div></section>
+<!-- ABOUT -->
+<section id="sobre">
+  <div class="container">
+    <div class="about">
+      <div class="reveal">
+        <div class="eyebrow">Sobre a Conectta</div>
+        <h2 style="font-size:clamp(1.9rem,4vw,2.7rem);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-bottom:18px;color:var(--ink)">Tecnologia que conecta pessoas e cria soluções</h2>
+        <p style="color:var(--ink-2)">Mais de 9 anos de experiência em tecnologia. Atuo com consultoria técnica — da análise do ambiente ao projeto, à escolha dos equipamentos e à instalação e configuração. Atendo residências e empresas com projetos simples ou complexos, sempre com transparência e compromisso.</p>
+        <ul class="feature-list">
+          <li><span class="check">✓</span><div><b>Vistoria técnica especializada</b><span>Análise completa do local antes de qualquer projeto, para PF e PJ.</span></div></li>
+          <li><span class="check">✓</span><div><b>Lista de materiais com links</b><span>Oriento a compra dos equipamentos certos, sem desperdício.</span></div></li>
+          <li><span class="check">✓</span><div><b>Instalação e configuração</b><span>Configuro roteadores, redes Wi-Fi e automação com segmentação, políticas de segurança e testes de validação, até a rede operar de forma estável.</span></div></li>
+        </ul>
+      </div>
+      <div class="about-visual reveal">
+        <div class="ring r1 spin"></div>
+        <div class="ring r2 spin-rev"></div>
+        <div class="ring r3 spin"></div>
+        <div class="node" style="top:8%;left:48%"></div>
+        <div class="node" style="top:48%;left:90%"></div>
+        <div class="node" style="top:90%;left:30%"></div>
+        <div class="node" style="top:30%;left:12%;background:var(--blue);box-shadow:0 0 14px var(--blue)"></div>
+        <div class="core">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="9" r="3.4" fill="#fff"/><circle cx="31" cy="27" r="3.4" fill="#fff"/>
+            <circle cx="9" cy="27" r="3.4" fill="#fff"/><circle cx="20" cy="20" r="2.6" fill="#fff"/>
+            <path d="M20 9 L20 20 L31 27 M20 20 L9 27" stroke="#fff" stroke-width="1.8"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<section class="dark appband" id="app-cliente"><div class="wrap">
-<div class="duo" aria-hidden="true"><div class="phone"><img src="img/app-inicio.webp" alt="" width="540" height="1169" loading="lazy"></div><div class="phone"><img src="img/app-agendar.webp" alt="" width="540" height="1169" loading="lazy"></div></div>
-<div><span class="tag" style="color:var(--cyan)">App do cliente</span><h2>Seu cliente agenda pelo celular, sem baixar nada</h2>
-<p class="lead" style="margin-top:18px">Cada loja recebe um link próprio para divulgar no Instagram, no WhatsApp e no balcão. O cliente se cadastra, escolhe o serviço e o horário e acompanha tudo por ali.</p>
-<div class="pillars"><div><b>Link da sua loja</b><span>Um endereço só seu, pronto para colocar na bio do Instagram.</span></div><div><b>Instala na tela inicial</b><span>Abre como um aplicativo, sem passar por loja de apps.</span></div><div><b>Aviso de carro pronto</b><span>O cliente vê quando o serviço termina e quando há cobrança.</span></div><div><b>PIX e documentos</b><span>Paga pelo QR Code e baixa recibos e notas em PDF.</span></div></div></div>
-</div></section>
+<!-- PROJECTS -->
+<section id="projetos">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Projetos</div>
+      <h2>Estruturas que entregam performance</h2>
+      <p>Alguns dos ambientes onde a infraestrutura Conectta faz a diferença todos os dias.</p>
+    </div>
+    <div class="proj-grid">
 
-<section id="como-funciona"><div class="wrap">
-<div class="sec-head"><span class="tag">Como funciona</span><h2>Do primeiro contato ao primeiro agendamento</h2></div>
-<div class="steps"><div class="step"><h3>Criamos a sua loja</h3><p>Você fala com a gente, e nós criamos sua loja e o seu acesso de administrador.</p></div>
-<div class="step"><h3>Você configura em minutos</h3><p>Cadastre serviços, preços, horários e a chave PIX. Convide a equipe, se tiver.</p></div>
-<div class="step"><h3>Divulgue o link</h3><p>Coloque o endereço da loja no Instagram e no WhatsApp e comece a receber agendamentos.</p></div></div>
-</div></section>
+      <!-- Hotel Santorini -->
+      <div class="pcard reveal">
+        <div class="head">
+          <img class="phead" src="assets/projeto-hotel.png" alt="Rede Hoteleira — Hotelaria">
+        </div>
+        <div class="pbody">
+          <h3>Rede Hoteleira</h3>
+          <p>Projeto realizado com consultoria técnica na estrutura de rede de um hotel: cabeamento em todos os quartos, modernização dos equipamentos para o alto fluxo de dados e Wi-Fi de última geração — elevando o nível de capacidade e a qualidade da comunicação em toda a operação.</p>
+          <div class="ptags">
+            <span class="ptag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></svg>Cabeamento estruturado</span>
+            <span class="ptag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a9 9 0 0 1 14 0M8 16a5 5 0 0 1 8 0M2 9a13 13 0 0 1 20 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg>Wi-Fi de última geração</span>
+          </div>
+        </div>
+      </div>
 
-<section class="who"><div class="wrap"><div class="sec-head" style="margin-bottom:34px"><span class="tag">Para quem é</span><h2>Feito para quem cuida de carro</h2></div>
-<div class="chips"><span>Lava-jato</span><span>Estética automotiva</span><span>Detalhamento</span><span>Polimento e vitrificação</span><span>Higienização interna</span><span>Lavagem de frotas</span></div></div></section>
+      <!-- Supermercado Sul América -->
+      <div class="pcard reveal">
+        <div class="head">
+          <img class="phead" src="assets/projeto-super.png" alt="Rede Supermercado — Varejo">
+        </div>
+        <div class="pbody">
+          <h3>Rede Supermercado</h3>
+          <p>Projeto realizado com consultoria técnica na aquisição de equipamentos modernos, com capacidade de interligar todas as filiais. Em seguida, executei a configuração e documentei toda a solução, melhorando o fluxo de dados e o desempenho da rede.</p>
+          <div class="ptags">
+            <span class="ptag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="18" height="7" rx="2"/><path d="M7 15.5h.01M11 15.5h.01M16 15.5h3M12 12V8M9.5 9l2.5-2.2L14.5 9"/></svg>Roteador gerenciável</span>
+            <span class="ptag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6 8v1a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8M12 13v3"/></svg>Interligação de filiais</span>
+          </div>
+        </div>
+      </div>
 
-<section id="duvidas"><div class="wrap faq">
-<div class="sec-head" style="margin-bottom:30px"><span class="tag">Dúvidas</span><h2>Perguntas frequentes</h2></div>
-<details><summary>Preciso instalar algum programa?</summary><p>Não. O sistema funciona no navegador, no celular e no computador. Quem quiser pode adicionar o link à tela inicial e usar como aplicativo. No iPhone, o ideal é abrir o link no Safari.</p></details>
-<details><summary>Meus clientes precisam baixar um app?</summary><p>Não. Eles acessam o link da sua loja, se cadastram e agendam. Também podem instalar na tela inicial, se preferirem.</p></details>
-<details><summary>O sistema emite nota fiscal?</summary><p>Não emite nota fiscal. Você pode anexar o PDF da nota que emitiu e o cliente baixa pelo sistema. O Conectta Car também gera um comprovante de serviço e cobrança, que não substitui a nota fiscal.</p></details>
-<details><summary>Serve para estética automotiva e detalhamento?</summary><p>Sim. Você cadastra os serviços e preços que oferece, inclusive pacotes de maior valor, e define o tempo de cada um.</p></details>
-<details><summary>Meus dados ficam separados dos de outras lojas?</summary><p>Sim. Cada loja enxerga apenas os próprios clientes, agendamentos e valores. Veja os detalhes na <a href="politica-de-privacidade.html" style="color:var(--blue)">Política de Privacidade</a>.</p></details>
-<details><summary>Quanto custa?</summary><p>Fale com a gente pelo WhatsApp. Explicamos como funciona e fazemos uma demonstração com a realidade do seu negócio.</p></details>
-</div></section>
+      <!-- Residência de alto padrão -->
+      <div class="pcard reveal">
+        <div class="head">
+          <img class="phead" src="assets/projeto-resid.png" alt="Residências de alto padrão — Residencial">
+        </div>
+        <div class="pbody">
+          <h3>Residências de alto padrão</h3>
+          <p>Projeto realizado com consultoria técnica em várias residências de alto padrão: aquisição de aparelhos de automação, Wi-Fi de última geração com cobertura mesh, orientação no cabeamento estruturado para TVs e apoio na configuração de roteadores e access points — garantindo conforto, conectividade e desempenho.</p>
+          <div class="ptags">
+            <span class="ptag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M6 10v9h12v-9M10 14.5a3 3 0 0 1 4 0"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>Automação</span>
+            <span class="ptag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a9 9 0 0 1 14 0M8 16a5 5 0 0 1 8 0M2 9a13 13 0 0 1 20 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg>Wi-Fi de última geração</span>
+          </div>
+        </div>
+      </div>
 
-<section class="final"><div class="wrap"><h2>Vamos organizar o seu negócio?</h2><p class="lead">Chame no WhatsApp e veja o sistema funcionando com uma demonstração.</p>
-<div class="cta-row"><a class="btn btn-wa" href="https://wa.me/5533999394073?text=Ol%C3%A1!%20Quero%20conhecer%20o%20Conectta%20Car%20para%20o%20meu%20lava-jato." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>(33) 99939-4073</a></div></div></section>
-</main>
-<footer><div class="wrap">
-<div><a class="brand" href="index.html"><img src="img/logo.png" alt="Conectta Car" width="150" height="50"></a>
-<p>Sistema online de gestão para lava-jato e centro de estética automotiva. Agenda, clientes, financeiro, orçamentos e estoque num só lugar.</p></div>
-<div><h4>Navegação</h4><a href="#recursos">Recursos</a><a href="#app-cliente">App do cliente</a><a href="#como-funciona">Como funciona</a><a href="#duvidas">Dúvidas</a><a href="politica-de-privacidade.html">Política de Privacidade</a></div>
-<div><h4>Contato</h4><a href="https://wa.me/5533999394073?text=Ol%C3%A1!%20Quero%20conhecer%20o%20Conectta%20Car%20para%20o%20meu%20lava-jato." target="_blank" rel="noopener">WhatsApp (33) 99939-4073</a><a href="https://www.conecttanetwork.com.br" target="_blank" rel="noopener">www.conecttanetwork.com.br</a><a href="https://www.instagram.com/conecttacar.app" target="_blank" rel="noopener">Instagram @conecttacar.app</a></div>
-<p class="legal">© 2026 Conectta – Soluções em TI. Todos os direitos reservados. As telas mostradas neste site são ilustrativas e usam dados fictícios.</p>
-</div></footer>
-<a class="wa-float" href="https://wa.me/5533999394073?text=Ol%C3%A1!%20Quero%20conhecer%20o%20Conectta%20Car%20para%20o%20meu%20lava-jato." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg style="color:#fff"><use href="#wa"/></svg></a>
-<script src="js/site.js" defer></script>
-</body></html>
+      <!-- Indústria de Laticínios -->
+      <div class="pcard reveal">
+        <div class="head">
+          <svg class="tilebg" viewBox="0 0 400 186" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bgD" x1="0" y1="0" x2="400" y2="186" gradientUnits="userSpaceOnUse"><stop stop-color="#1e40af"/><stop offset="1" stop-color="#0e7490"/></linearGradient>
+              <radialGradient id="glowD" cx="0.72" cy="0.1" r="0.9"><stop stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="400" height="186" fill="url(#bgD)"/>
+            <g stroke="#fff" stroke-opacity=".07" stroke-width="1"><path d="M0 46h400M0 93h400M0 139h400M57 0v186M133 0v186M209 0v186M285 0v186M361 0v186"/></g>
+            <rect width="400" height="186" fill="url(#glowD)"/>
+            <g transform="translate(200,120)" fill="none" stroke="#fff" stroke-linecap="round">
+              <path d="M-54 8a54 54 0 0 1 108 0" stroke-width="10" stroke-opacity=".3"/>
+              <path d="M-54 8a54 54 0 0 1 74 -48" stroke-width="10"/>
+              <line x1="0" y1="8" x2="28" y2="-22" stroke-width="6"/>
+              <circle cx="0" cy="8" r="7.5" fill="#fff" stroke="none"/>
+            </g>
+          </svg>
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V11l5 3V11l5 3V11l5 3v7z"/><path d="M3 21h18M8 21v-3M13 21v-3"/></svg>Laticínio</span>
+        </div>
+        <div class="pbody">
+          <h3>Indústria de Laticínios</h3>
+          <p>Projeto realizado com consultoria técnica em uma indústria de laticínios: diagnóstico de desempenho e reestruturação da rede, com substituição do roteador residencial por um MikroTik RB3011 para gerenciamento e acesso remoto ao servidor local, além da otimização das estações críticas (migração de HDD para SSD). Resultado: menor latência e ganho expressivo de desempenho.</p>
+          <div class="ptags">
+            <span class="ptag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="18" height="7" rx="2"/><path d="M7 15.5h.01M11 15.5h.01M16 15.5h3M12 12V8M9.5 9l2.5-2.2L14.5 9"/></svg>MikroTik RB3011</span>
+            <span class="ptag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4a13 13 0 0 1 0 16M12 4a13 13 0 0 0 0 16"/></svg>Acesso remoto</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hospital -->
+      <div class="pcard reveal">
+        <div class="head">
+          <svg class="tilebg" viewBox="0 0 400 186" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bgE" x1="0" y1="0" x2="400" y2="186" gradientUnits="userSpaceOnUse"><stop stop-color="#0891b2"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+              <radialGradient id="glowE" cx="0.72" cy="0.1" r="0.9"><stop stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="400" height="186" fill="url(#bgE)"/>
+            <g stroke="#fff" stroke-opacity=".07" stroke-width="1"><path d="M0 46h400M0 93h400M0 139h400M57 0v186M133 0v186M209 0v186M285 0v186M361 0v186"/></g>
+            <rect width="400" height="186" fill="url(#glowE)"/>
+            <g transform="translate(200,100)" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M-86 6H-40l9-34 12 60 10-40 7 20h18"/>
+            </g>
+            <circle cx="236" cy="106" r="7" fill="#fff"/>
+          </svg>
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5v7M8.5 12h7"/></svg>Saúde</span>
+        </div>
+        <div class="pbody">
+          <h3>Rede Hospitalar</h3>
+          <p>Projeto realizado com consultoria técnica em um hospital recém-inaugurado, com a rede subdimensionada para a alta demanda: substituição do roteador do provedor por um MikroTik RB5009UG+S+IN (10 Gbps) com configuração completa, link de backup via Starlink e troca dos switches que geravam loop na rede. Resultado: comunicação estável e rede preparada para a operação.</p>
+          <div class="ptags">
+            <span class="ptag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="18" height="7" rx="2"/><path d="M7 15.5h.01M11 15.5h.01M16 15.5h3M12 12V8M9.5 9l2.5-2.2L14.5 9"/></svg>MikroTik RB5009 · 10G</span>
+            <span class="ptag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20a9 9 0 0 1 9-9M4 20a4.5 4.5 0 0 1 4.5-4.5"/><circle cx="6" cy="18" r="1.6"/><path d="M14 10l6-6M16.5 7.5l2 2"/></svg>Backup Starlink</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SISTEMAS -->
+<section id="sistemas">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Sistemas</div>
+      <h2>Sistemas desenvolvidos pela Conectta</h2>
+      <p>Plataformas web criadas sob medida — no ar e em uso por clientes reais.</p>
+    </div>
+    <div class="sys-grid">
+
+      <a class="syscard reveal" href="https://www.sabornamedida.app.br/" target="_blank" rel="noopener">
+        <div class="sys-head">
+          <span class="chip"><span class="dot"></span>No ar</span>
+          <img class="logo" src="assets/sistema-sabor.png" alt="Sabor na Medida">
+        </div>
+        <div class="sys-body">
+          <h3>Sabor na Medida</h3>
+          <p>Plataforma de vendas online para confeitarias, padarias e doceiras: catálogo digital, encomendas, pagamento via Pix, chat com o cliente e controle financeiro e de estoque — tudo com a marca do próprio negócio.</p>
+          <span class="sys-link">Acessar sistema
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="syscard reveal" href="https://www.momentobeleza.com.br/" target="_blank" rel="noopener">
+        <div class="sys-head">
+          <span class="chip"><span class="dot"></span>No ar</span>
+          <img class="logo" src="assets/sistema-momento.png" alt="Momento Beleza">
+        </div>
+        <div class="sys-body">
+          <h3>Momento Beleza</h3>
+          <p>App de agendamento e gestão para profissionais de beleza — manicure, cabelo e estética. O cliente agenda por um link, sem instalar nada, e o profissional tem agenda, lembretes, chat, finanças e Pix em um só painel.</p>
+          <span class="sys-link">Acessar sistema
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="syscard reveal" href="https://www.appconectta.com.br" target="_blank" rel="noopener">
+        <div class="sys-head">
+          <span class="chip"><span class="dot"></span>No ar</span>
+          <img class="logo" src="assets/sistema-conecttacar.png" alt="ConecttaCar — Gestão Automotiva">
+        </div>
+        <div class="sys-body">
+          <h3>ConecttaCar</h3>
+          <p>Sistema de gestão para lava-jato e estética automotiva: agendamento online, controle de clientes e veículos, orçamentos, estoque, equipe e cobrança via Pix — o cliente agenda pelo celular, sem instalar nada.</p>
+          <span class="sys-link">Acessar sistema
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="processo">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Como trabalho</div>
+      <h2>Do diagnóstico à configuração, sem dor de cabeça</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Vistoria &amp; Análise</h3><p>Visito o local, entendo a necessidade e mapeio o ambiente técnico.</p></div>
+      <div class="step reveal"><h3>Projeto &amp; Materiais</h3><p>Desenho a solução ideal e entrego a lista de equipamentos com links.</p></div>
+      <div class="step reveal"><h3>Instalação &amp; Configuração</h3><p>Instalo e configuro os equipamentos — roteadores, Wi-Fi e automação — com segmentação, políticas de segurança e testes de validação, garantindo uma operação estável.</p></div>
+      <div class="step reveal"><h3>Acompanhamento</h3><p>Executo os testes finais de desempenho e estabilidade, documento toda a configuração e ofereço suporte técnico contínuo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section id="contato">
+  <div class="container">
+    <div class="cta-box reveal">
+      <h2>Vamos conectar o seu projeto?</h2>
+      <p>Fale com a Conectta e receba um orçamento sob medida para a sua rede, empresa ou residência.</p>
+      <div class="cta-actions">
+        <a href="https://wa.me/5533999394073?text=Ol%C3%A1%2C%20quero%20um%20or%C3%A7amento%20com%20a%20Conectta" class="btn btn-primary" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-2.8.7.8-2.7-.2-.3A8 8 0 1112 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 01-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 00-.7.3A2.8 2.8 0 006 9.5c0 1.6 1.2 3.2 1.3 3.4.2.2 2.3 3.6 5.7 5 .8.3 1.4.5 1.9.6.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.2-.5-.3z"/></svg>
+          WhatsApp
+        </a>
+        <a href="https://instagram.com/conectta.network" class="btn btn-ghost" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+          @conectta.network
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot">
+    <div class="about-col">
+      <a href="#top" class="logo">
+        <img src="assets/conectta-logo.png" alt="Conectta · Soluções em TI">
+      </a>
+      <p>Conectando tecnologia, criando soluções. Consultoria em redes, infraestrutura e desenvolvimento de software.</p>
+    </div>
+    <div class="foot-links">
+      <div class="foot-col">
+        <h4>Serviços</h4>
+        <a href="#servicos">Redes &amp; Wi-Fi</a>
+        <a href="#servicos">Consultoria</a>
+        <a href="#servicos">Automação</a>
+        <a href="#servicos">Segurança</a>
+      </div>
+      <div class="foot-col">
+        <h4>Empresa</h4>
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#sistemas">Sistemas</a>
+        <a href="#processo">Processo</a>
+        <a href="#contato">Contato</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contato</h4>
+        <a href="https://instagram.com/conectta.network" target="_blank" rel="noopener">Instagram</a>
+        <a href="#contato">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Conectta · Soluções em TI</span>
+    <span>Conectando tecnologia, criando soluções.</span>
+  </div>
+</footer>
+</div>
+
+<script>
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>30));
+const mt=document.getElementById('mt'),nl=document.getElementById('navlinks');
+mt.addEventListener('click',()=>nl.classList.toggle('open'));
+nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nl.classList.remove('open')));
+document.querySelectorAll('.card').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();
+    c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');});
+});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Animated network background (light)
+const cv=document.getElementById('net'),ctx=cv.getContext('2d');
+let w,h,pts,raf;
+function size(){w=cv.width=innerWidth;h=cv.height=Math.max(innerHeight,document.body.scrollHeight);init();}
+function init(){
+  const count=Math.min(90,Math.floor(w*h/22000));
+  pts=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}));
+}
+function draw(){
+  ctx.clearRect(0,0,w,h);
+  for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;}
+  for(let i=0;i<pts.length;i++){
+    for(let j=i+1;j<pts.length;j++){
+      const a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);
+      if(d<140){ctx.strokeStyle='rgba(37,99,235,'+(1-d/140)*.16+')';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
+    }
+  }
+  for(const p of pts){ctx.fillStyle='rgba(6,182,212,.55)';ctx.beginPath();ctx.arc(p.x,p.y,1.6,0,7);ctx.fill();}
+  raf=requestAnimationFrame(draw);
+}
+size();draw();
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(size,200);});
+</script>
+</body>
+</html>
